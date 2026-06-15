@@ -1,0 +1,12 @@
+{
+  "name": "nichethreads",
+  "version": "1.0.0",
+  "description": "Automated hyper-niche POD apparel system",
+  "private": true,
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend": "cd backend && npm start",
+    "dev:frontend": "cd frontend && npm run dev"
+  },
+  "license": "MIT"
+}
