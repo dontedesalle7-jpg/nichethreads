@@ -1,0 +1,50 @@
+# FlexAI Studios - Video Pipeline Configuration
+# Ratified for Revision 1.0
+
+pipeline:
+  # Enable mock mode to bypass real AI video generation APIs and generate placeholder clips
+  mock_mode: true
+  
+  # Directory where intermediate and final video assets are stored
+  output_dir: "/home/team/shared/output"
+  temp_dir: "/home/team/shared/temp"
+  
+  # Default video export specifications
+  video_settings:
+    width: 1080
+    height: 1920
+    aspect_ratio: "9:16"
+    fps: 30
+    default_duration_sec: 15
+    codec: "libx264"
+    pix_fmt: "yuv420p"
+
+api:
+  # Backend endpoints for future integration of real AI video generators
+  runway:
+    endpoint: "https://api.runwayml.com/v1/tasks"
+    model: "gen3a_turbo"
+    timeout_sec: 120
+    
+  luma:
+    endpoint: "https://api.lumalabs.ai/dream-machine/v1"
+    model: "ray-1.6"
+    timeout_sec: 180
+    
+  kling:
+    endpoint: "https://api.klingai.com/v1/video/generations"
+    model: "kling-v1"
+    timeout_sec: 150
+
+post_processing:
+  # Text typography and font file paths on the local system
+  font_path: "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+  
+  # Semi-transparent background box behind overlay text (alpha 0.0 - 1.0)
+  text_box_alpha: 0.6
+  
+  # Default fade-in and fade-out transition duration in seconds
+  transition_duration_sec: 1.0
+  
+  # Path to background music track (ambient, lo-fi or fitness loops)
+  default_audio_track: "/home/team/shared/assets/ambient_lofi_default.mp3"
